@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display), var(--font-body), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --void: #050505;
+  --gold: #F6B317;
+  --gold-light: #FFD970;
+  --cyan-accent: #65D8FF;
+  --background: oklch(0.08 0.01 280);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.12 0.015 280);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.12 0.015 280);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.78 0.16 75);
+  --primary-foreground: oklch(0.15 0.02 75);
+  --secondary: oklch(0.18 0.02 280);
+  --secondary-foreground: oklch(0.92 0.01 90);
+  --muted: oklch(0.18 0.015 280);
+  --muted-foreground: oklch(0.62 0.02 90);
+  --accent: oklch(0.22 0.04 75);
+  --accent-foreground: oklch(0.92 0.08 75);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.16 75 / 50%);
+  --chart-1: oklch(0.78 0.16 75);
+  --chart-2: oklch(0.65 0.12 55);
+  --chart-3: oklch(0.55 0.08 280);
+  --chart-4: oklch(0.45 0.06 280);
+  --chart-5: oklch(0.35 0.04 280);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.1 0.012 280);
+  --sidebar-foreground: oklch(0.95 0.01 90);
+  --sidebar-primary: oklch(0.78 0.16 75);
+  --sidebar-primary-foreground: oklch(0.15 0.02 75);
+  --sidebar-accent: oklch(0.18 0.02 280);
+  --sidebar-accent-foreground: oklch(0.92 0.01 90);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.78 0.16 75 / 50%);
+}
+
+.dark {
+  --background: oklch(0.08 0.01 280);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.12 0.015 280);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.12 0.015 280);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.78 0.16 75);
+  --primary-foreground: oklch(0.15 0.02 75);
+  --secondary: oklch(0.18 0.02 280);
+  --secondary-foreground: oklch(0.92 0.01 90);
+  --muted: oklch(0.18 0.015 280);
+  --muted-foreground: oklch(0.62 0.02 90);
+  --accent: oklch(0.22 0.04 75);
+  --accent-foreground: oklch(0.92 0.08 75);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.16 75 / 50%);
+  --chart-1: oklch(0.78 0.16 75);
+  --chart-2: oklch(0.65 0.12 55);
+  --chart-3: oklch(0.55 0.08 280);
+  --chart-4: oklch(0.45 0.06 280);
+  --chart-5: oklch(0.35 0.04 280);
+  --sidebar: oklch(0.1 0.012 280);
+  --sidebar-foreground: oklch(0.95 0.01 90);
+  --sidebar-primary: oklch(0.78 0.16 75);
+  --sidebar-primary-foreground: oklch(0.15 0.02 75);
+  --sidebar-accent: oklch(0.18 0.02 280);
+  --sidebar-accent-foreground: oklch(0.92 0.01 90);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.78 0.16 75 / 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[#050505] text-foreground font-sans text-base tracking-tight md:text-[16px];
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* CSPR.click — hide host until sign-in opens modal */
+#csprclick-ui.csrclick-host {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#csprclick-ui.csrclick-host:empty {
+  display: none;
+}
+
+#csprclick-ui.csrclick-host:not(:empty) {
+  pointer-events: auto;
+}
+
+/* Hide CSPR.click injected account bar — Immortal uses custom WalletMenu */
+body > div[class*="TopBar"],
+body > div[class*="top-bar"],
+[data-csprclick-topbar],
+.csr-click-top-bar,
+#csprclick-top-bar {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50% { opacity: 0.85; box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Agent lifecycle pulse rail */
+@keyframes agent-tick-chase {
+  0%,
+  8%,
+  100% {
+    opacity: 0.1;
+    transform: scaleY(0.45);
+    filter: brightness(0.5);
+    box-shadow: none;
+  }
+  12% {
+    opacity: 1;
+    transform: scaleY(1.05);
+    filter: brightness(1.25);
+    box-shadow:
+      0 0 8px rgba(52, 211, 153, 0.9),
+      0 0 16px rgba(52, 211, 153, 0.35);
+  }
+  22% {
+    opacity: 0.35;
+    transform: scaleY(0.72);
+    filter: brightness(0.85);
+    box-shadow: 0 0 4px rgba(52, 211, 153, 0.25);
+  }
+}
+
+@keyframes agent-tick-sleep {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleY(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes agent-tick-stopped {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scaleY(0.78);
+  }
+}
+
+@keyframes agent-core-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-agent-tick-chase {
+  animation: agent-tick-chase 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-agent-tick-sleep {
+  animation: agent-tick-sleep 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-agent-tick-stopped {
+  animation: agent-tick-stopped 3.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-agent-core-breathe {
+  animation: agent-core-breathe 2.8s ease-in-out infinite;
+}

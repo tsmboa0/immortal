@@ -1,0 +1,26 @@
+{
+  "name": "immortal",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "postinstall": "node scripts/patch-casper-x402-sdk.js",
+    "db:generate": "npm run generate --workspace=@immortal/db",
+    "db:push": "npm run push --workspace=@immortal/db",
+    "db:seed": "npx tsx packages/db/src/seed.ts",
+    "worker": "IMMORTAL_REPO_ROOT=. npm run start --workspace=@immortal/worker",
+    "telegram": "IMMORTAL_REPO_ROOT=. npm run start --workspace=@immortal/telegram-bot",
+    "facilitator": "npm run start --workspace=@immortal/facilitator",
+    "capabilities-server": "npm run start --workspace=@immortal/capabilities-server",
+    "x402:setup": "IMMORTAL_REPO_ROOT=. npx tsx scripts/setup-x402-dev.ts",
+    "x402:verify": "IMMORTAL_REPO_ROOT=. npx tsx scripts/verify-x402-marketplace.ts",
+    "x402:test": "IMMORTAL_REPO_ROOT=. npx tsx scripts/test-x402-suite.ts",
+    "registry:build": "cd contracts/agent-registry && cargo odra build",
+    "registry:deploy": "IMMORTAL_REPO_ROOT=. npx tsx scripts/deploy-agent-registry.ts"
+  }
+}

@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AgentDomain {
+  DEFI
+  TRADER
+  FOUNDER
+  RESEARCH
+  CREATOR
+}
+
+enum AgentMode {
+  CONSERVATIVE
+  MODERATE
+  AGGRESSIVE
+}
+
+enum AgentStatus {
+  DRAFT
+  DEPLOYING
+  ACTIVE
+  PAUSED
+  INSUFFICIENT_FUNDS
+  INSUFFICIENT_CREDITS
+}
+
+enum AgentEventType {
+  CYCLE_START
+  CYCLE_END
+  OPPORTUNITY_FOUND
+  ACTION_EXECUTED
+  SKILL_ACQUIRED
+  HUMAN_JOB_CREATED
+  HUMAN_JOB_COMPLETED
+  CREDIT_DEDUCTED
+  CREDIT_TOPUP
+  SWEEP
+  ERROR
+  APPROVAL_REQUESTED
+  APPROVAL_GRANTED
+}
+
+enum HumanJobStatus {
+  DRAFT
+  PENDING_APPROVAL
+  POSTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum SweepJobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Creator {
+  id                  String   @id @default(cuid())
+  publicKey           String   @unique
+  accountHash         String?
+  email               String?
+  nextOfKinPublicKey  String?
+  telegramUsername    String?
+  telegramChatId      String?  @unique
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  agents      Agent[]
+  modelConfigs ModelConfig[]
+}
+
+model Agent {
+  id                    String      @id @default(cuid())
+  creatorId             String
+  creator               Creator     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  onChainAgentId        String?
+  registryTxHash        String?
+  registryPackageHash   String?
+  metadataUri           String?
+  name                  String
+  mission               String
+  profileImageUrl       String?
+  domain                AgentDomain
+  mode                  AgentMode
+  cyclesPerDay          Int
+  status                AgentStatus @default(DRAFT)
+  operatingPublicKey    String      @unique
+  encryptedSecretKey    String
+  creditBalance         Int         @default(0)
+  spendCapDaily         BigInt      @default(0)
+  spendCapPerAction     BigInt      @default(0)
+  operatingReserveMotes BigInt      @default(50000000000)
+  /// null = manual withdrawals only; min 1 when set
+  sweepFrequencyDays    Int?
+  lastSweepAt           DateTime?
+  /// Percent of excess balance (above reserve) allocated to AI credits (0–100)
+  creditTopUpPercent    Int         @default(10)
+  creditAutoTopUpEnabled Boolean    @default(true)
+  lastCreditTopUpDay    String?
+  capabilities          Json        @default("{}")
+  guardrails            String?
+  skillsPath            String?
+  lastCycleAt           DateTime?
+  nextCycleAt           DateTime?
+  /// Completed runs in the current burst (0 = between bursts / long sleep).
+  burstRunsCompleted    Int         @default(0)
+  /// UTC day (YYYY-MM-DD) for wallet PnL baseline.
+  pnlDayUtc             String?
+  pnlDayOpenMotes       BigInt?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  events       AgentEvent[]
+  creditLedger CreditLedger[]
+  humanJobs    HumanJob[]
+  approvals    ApprovalQueue[]
+  sweepJobs    SweepJob[]
+
+  @@index([status, nextCycleAt])
+  @@index([creatorId])
+}
+
+model AgentEvent {
+  id        String         @id @default(cuid())
+  agentId   String
+  agent     Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  type      AgentEventType
+  summary   String
+  payload   Json           @default("{}")
+  costMotes BigInt?
+  txHash    String?
+  createdAt DateTime       @default(now())
+
+  @@index([agentId, createdAt])
+}
+
+model CreditLedger {
+  id        String   @id @default(cuid())
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  delta     Int
+  balance   Int
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([agentId, createdAt])
+}
+
+model CapabilityListing {
+  id           String   @id @default(cuid())
+  name         String
+  description  String
+  category     String
+  baseUrl      String
+  endpoint     String
+  priceHint    String?
+  providerPayee String?
+  domains      String[]
+  verified     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model HumanJob {
+  id             String         @id @default(cuid())
+  agentId        String
+  agent          Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  externalJobId  String?
+  title          String
+  description    String
+  status         HumanJobStatus @default(DRAFT)
+  priceUsd       Float?
+  proofUrl       String?
+  payload        Json           @default("{}")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([agentId])
+}
+
+model ModelConfig {
+  id                String   @id @default(cuid())
+  creatorId         String
+  creator           Creator  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  provider          String
+  model             String?
+  encryptedApiKey   String?
+  temperature       Float    @default(0.7)
+  maxTokens         Int      @default(4096)
+  topP              Float    @default(1.0)
+  frequencyPenalty  Float    @default(0)
+  presencePenalty   Float    @default(0)
+  isDefault         Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([creatorId])
+}
+
+model ApprovalQueue {
+  id          String         @id @default(cuid())
+  agentId     String
+  agent       Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  type        String
+  summary     String
+  payload     Json           @default("{}")
+  status      ApprovalStatus @default(PENDING)
+  expiresAt   DateTime?
+  resolvedAt  DateTime?
+  createdAt   DateTime       @default(now())
+
+  @@index([agentId, status])
+}
+
+model TelegramLinkToken {
+  id        String   @id @default(cuid())
+  creatorId String
+  token     String   @unique
+  used      Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model SweepJob {
+  id          String         @id @default(cuid())
+  agentId     String
+  agent       Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  status      SweepJobStatus @default(PENDING)
+  reason      String         @default("manual")
+  payload     Json           @default("{}")
+  result      Json?
+  error       String?
+  createdAt   DateTime       @default(now())
+  processedAt DateTime?
+
+  @@index([status, createdAt])
+  @@index([agentId, status])
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@immortal/telegram-bot",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@immortal/agent-runtime": "*",
+    "@immortal/agent-tools": "*",
+    "@immortal/db": "*",
+    "grammy": "^1.35.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}

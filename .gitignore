@@ -1,0 +1,12 @@
+data/
+node_modules/
+.env
+.x402.env
+apps/web/.env.local
+*.pem
+packages/db/generated/
+casper-client-rs/
+casper-x402/
+csprclick-examples/
+**/target/
+.DS_Store

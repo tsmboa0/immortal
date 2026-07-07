@@ -1,0 +1,14 @@
+{
+  "name": "@immortal/opportunity-engine",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@immortal/db": "*",
+    "@make-software/cspr-trade-mcp-sdk": "^0.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}
