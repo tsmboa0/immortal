@@ -8,6 +8,8 @@
 
 **Registry contract (Casper Testnet):** [Immortal Agent Registry](https://testnet.cspr.live/contract-package/0f95e3f1f9d50cc87ffa3e1b2154f22517e150bce531e8c6303120d246388a0f/general)
 
+**Live App (Railway):** [Immortal App](https://web-production-1816fe.up.railway.app/)
+
 ---
 
 ## The pitch
