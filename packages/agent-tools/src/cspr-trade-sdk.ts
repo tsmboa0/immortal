@@ -170,8 +170,8 @@ async function resolveOptimalLiquidityAmounts(
           normalizePackageHash(p.pairContractPackageHash) ===
           normalizePackageHash(pair.contractPackageHash),
       );
-      if (match?.pairLpTokensTotalSupply) {
-        lpSupply = match.pairLpTokensTotalSupply;
+      if (match?.lpTokenTotalSupply) {
+        lpSupply = match.lpTokenTotalSupply;
       }
     } catch {
       /* optional enrichment */

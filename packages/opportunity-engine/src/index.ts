@@ -210,13 +210,13 @@ const guruPredictScanner: OpportunityScanner = {
         return [];
       }
       const body = (await res.json()) as {
-        data?: Array<{ id: number; title: string; odds?: string[] }>;
+        data?: Array<{ id: number; marketId?: number; title: string; odds?: string[] }>;
       };
       const markets = body.data ?? [];
       if (markets.length === 0) return [];
 
-      const top = markets[0];
-      const marketId = top.marketId ?? (top as { id?: number }).id;
+      const top = markets[0]!;
+      const marketId = top.marketId ?? top.id;
       if (!marketId) return [];
       return [
         {

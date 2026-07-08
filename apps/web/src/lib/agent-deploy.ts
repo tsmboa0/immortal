@@ -142,7 +142,10 @@ export async function completeAgentDeploy(params: {
 
   const txHash = params.registryTxHash.replace(/^0x/i, "");
   await waitForTransactionSuccess(txHash);
-  const onChainAgentId = await parseRegisterAgentId(txHash, agent.metadataUri);
+  const onChainAgentId = await parseRegisterAgentId(
+    txHash,
+    agent.metadataUri ?? undefined,
+  );
   const packageHash = getRegistryPackageHash();
 
   const updated = await prisma.agent.update({

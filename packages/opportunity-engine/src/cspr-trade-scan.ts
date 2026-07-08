@@ -41,9 +41,9 @@ export async function fetchPairSummaries(limit = 12): Promise<PairSummary[]> {
     if (!Array.isArray(rows)) return [];
 
     return rows.slice(0, limit).map((p) => {
-      const row = p as Record<string, unknown>;
-      const t0 = row.token0 as Record<string, unknown> | undefined;
-      const t1 = row.token1 as Record<string, unknown> | undefined;
+      const row = p as unknown as Record<string, unknown>;
+      const t0 = row.token0 as unknown as Record<string, unknown> | undefined;
+      const t1 = row.token1 as unknown as Record<string, unknown> | undefined;
       return {
         pairHash: String(row.contractPackageHash ?? row.contract_package_hash ?? ""),
         token0: String(t0?.symbol ?? "?"),
@@ -78,7 +78,7 @@ export async function fetchNonCoreTokens(): Promise<TokenSummary[]> {
     const list = Array.isArray(raw) ? raw : [];
     return list
       .map((t) => {
-        const row = t as Record<string, unknown>;
+        const row = t as unknown as Record<string, unknown>;
         return {
           symbol: String(row.symbol ?? ""),
           name: String(row.name ?? ""),
@@ -137,7 +137,7 @@ export async function fetchScsprSwapQuote(
       type: "exact_in",
     });
     if (!quote || typeof quote !== "object") return null;
-    return parseQuoteFields(quote as Record<string, unknown>, amountCspr);
+    return parseQuoteFields(quote as unknown as Record<string, unknown>, amountCspr);
   } catch {
     return null;
   }
@@ -154,7 +154,7 @@ export async function fetchScsprReverseQuote(
       type: "exact_in",
     });
     if (!quote || typeof quote !== "object") return null;
-    return parseQuoteFields(quote as Record<string, unknown>, amountScspr);
+    return parseQuoteFields(quote as unknown as Record<string, unknown>, amountScspr);
   } catch {
     return null;
   }

@@ -35,7 +35,20 @@ async function patchFile(file) {
   }
 }
 
-walk(pkgRoot).catch((error) => {
+async function main() {
+  try {
+    await fs.access(pkgRoot);
+  } catch {
+    console.warn(
+      `[patch-casper-x402-sdk] skip: ${pkgRoot} not found (casper-x402 not installed)`,
+    );
+    return;
+  }
+
+  await walk(pkgRoot);
+}
+
+main().catch((error) => {
   console.error(error);
   process.exit(1);
 });

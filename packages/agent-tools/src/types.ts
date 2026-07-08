@@ -29,7 +29,7 @@ export interface AgentToolContext {
 
 export type ToolCallLogMeta = {
   txHash?: string;
-  eventType?: "OPPORTUNITY_FOUND" | "ACTION_EXECUTED";
+  eventType?: "OPPORTUNITY_FOUND" | "ACTION_EXECUTED" | "SKILL_ACQUIRED";
   summary?: string;
 };
 

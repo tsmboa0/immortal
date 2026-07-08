@@ -85,7 +85,7 @@ export function parseGroqFailedToolCall(
 ): { name: string; args: Record<string, unknown> } | null {
   const msg = error instanceof Error ? error.message : String(error);
   const escaped = msg.match(
-    /"failed_generation"\s*:\s*"(\{.*?\})"(?:\s*[,}])/s,
+    /"failed_generation"\s*:\s*"(\{[\s\S]*?\})"(?:\s*[,}])/,
   );
   if (escaped?.[1]) {
     try {
