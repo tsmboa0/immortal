@@ -43,7 +43,7 @@ function initClickOptions() {
 
   window.clickSDKOptions = {
     appName: "Immortal",
-    appId: "csprclick-template",
+    appId: process.env.NEXT_PUBLIC_CSPRCLICK_APP_ID ?? "csprclick-template",
     providers: ["casper-wallet", "ledger", "metamask-snap"],
     contentMode: "iframe",
   };
