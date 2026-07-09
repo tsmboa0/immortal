@@ -68,12 +68,13 @@ export function OpsCard({
   className,
   emphasis = "default",
   accent,
+  ...props
 }: {
   children: React.ReactNode;
   className?: string;
   emphasis?: "hero" | "primary" | "default" | "subtle";
   accent?: CardAccent;
-}) {
+} & React.ComponentPropsWithoutRef<"div">) {
   const accentBorder = accent ? ACCENT_BORDERS[accent] : null;
 
   const styles = {
@@ -96,6 +97,8 @@ export function OpsCard({
   };
 
   return (
-    <div className={cn(styles[emphasis], className)}>{children}</div>
+    <div className={cn(styles[emphasis], className)} {...props}>
+      {children}
+    </div>
   );
 }

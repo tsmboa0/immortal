@@ -1,4 +1,4 @@
-import { prisma } from "@immortal/db";
+import { prisma, DEFAULT_SPEND_CAP_PER_ACTION_CSPR } from "@immortal/db";
 import { getCreatorSession } from "@/lib/session";
 import {
   BURST_RUN_COUNT,
@@ -305,6 +305,11 @@ export async function GET(
     treasury: {
       current: csprFormatted,
       currentAmount: motesToCspr(csprMotes),
+      operatingReserveCspr: motesToCspr(agent.operatingReserveMotes),
+      spendCapPerActionCspr:
+        agent.spendCapPerAction > 0n
+          ? motesToCspr(agent.spendCapPerAction)
+          : DEFAULT_SPEND_CAP_PER_ACTION_CSPR,
       todayPnl,
       todayIncome: Math.max(0, todayPnl),
       marketplace: activityCosts.marketplace,

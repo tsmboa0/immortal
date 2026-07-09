@@ -144,7 +144,7 @@ export function RecentActivity({ agentId }: { agentId: string }) {
   };
 
   return (
-    <OpsCard emphasis="default" accent="cyan" className="flex flex-col">
+    <OpsCard emphasis="default" accent="cyan" className="flex flex-col" data-tour="recent-activity">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-heading text-base font-semibold text-white">

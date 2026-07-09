@@ -1,20 +1,39 @@
 import { getCreatorSession } from "@/lib/session";
 import { SettingsClient } from "@/components/settings/settings-client";
-import { toJsonSafe } from "@/lib/serialize-json";
+import { parseAgentCapabilities } from "@/lib/agent-capabilities";
 import type { ComponentProps } from "react";
+
+type SettingsCreator = ComponentProps<typeof SettingsClient>["creator"];
 
 export default async function SettingsPage() {
   const creator = await getCreatorSession();
   if (!creator) return null;
 
-  const serialized = toJsonSafe(creator);
-  serialized.agents = serialized.agents.map((a) => ({
-    ...a,
-    capabilities:
-      typeof a.capabilities === "object" && a.capabilities !== null
-        ? a.capabilities
-        : {},
-  }));
+  const creatorForClient: SettingsCreator = {
+    id: creator.id,
+    publicKey: creator.publicKey,
+    email: creator.email,
+    nextOfKinPublicKey: creator.nextOfKinPublicKey,
+    telegramUsername: creator.telegramUsername,
+    telegramChatId: creator.telegramChatId,
+    agents: creator.agents.map((agent) => ({
+      id: agent.id,
+      name: agent.name,
+      mission: agent.mission,
+      domain: agent.domain,
+      mode: agent.mode,
+      status: agent.status,
+      cyclesPerDay: agent.cyclesPerDay,
+      profileImageUrl: agent.profileImageUrl,
+      guardrails: agent.guardrails,
+      capabilities: parseAgentCapabilities(agent.capabilities),
+      sweepFrequencyDays: agent.sweepFrequencyDays,
+      creditTopUpPercent: agent.creditTopUpPercent,
+      creditAutoTopUpEnabled: agent.creditAutoTopUpEnabled,
+      operatingReserveMotes: agent.operatingReserveMotes.toString(),
+      spendCapPerAction: agent.spendCapPerAction.toString(),
+    })),
+  };
 
   return (
     <div className="space-y-8">
@@ -26,11 +45,7 @@ export default async function SettingsPage() {
           Configure your agents and creator profile in one place.
         </p>
       </div>
-      <SettingsClient
-        creator={
-          serialized as ComponentProps<typeof SettingsClient>["creator"]
-        }
-      />
+      <SettingsClient creator={creatorForClient} />
     </div>
   );
 }

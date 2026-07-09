@@ -74,6 +74,10 @@ export const MIN_CREDITS = 100;
 export const AUTO_TOPUP_THRESHOLD = 500;
 export const CREDITS_PER_CSPR = 10_000;
 export const CSPR_MOTES = BigInt(1_000_000_000);
+/** Minimum CSPR kept in the operating wallet (gas + trading headroom). */
+export const DEFAULT_OPERATING_RESERVE_CSPR = 500;
+export const DEFAULT_OPERATING_RESERVE_MOTES =
+  CSPR_MOTES * BigInt(DEFAULT_OPERATING_RESERVE_CSPR);
 /** Max CSPR spend per single on-chain action (swap, purchase, etc.). */
 export const DEFAULT_SPEND_CAP_PER_ACTION_CSPR = 1000;
 export const DEFAULT_SPEND_CAP_PER_ACTION_MOTES =

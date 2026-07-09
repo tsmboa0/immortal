@@ -123,6 +123,7 @@ export function DashboardHeaderStatus({
 
   return (
     <div
+      data-tour="agent-status"
       className={cn(
         "relative flex max-w-sm items-center gap-3 rounded-2xl border bg-white/[0.02] px-3 py-2.5 pr-2 sm:max-w-md sm:px-4 sm:pr-3",
         mode === "running" && "border-emerald-500/20",

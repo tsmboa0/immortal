@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bot,
   Cpu,
   LayoutDashboard,
   LogOut,
+  Map,
   Settings,
   Store,
   Users,
 } from "lucide-react";
-import { AgentProvider } from "@/components/agents/agent-context";
+import { AgentProvider, useAgentContext } from "@/components/agents/agent-context";
 import type { AgentSummary } from "@/components/agents/agent-context";
 import { AgentSwitcherMenu } from "@/components/layout/agent-switcher-menu";
 import { WalletMenu } from "@/components/layout/wallet-menu";
@@ -32,6 +33,7 @@ interface DashboardShellProps {
   creator: {
     id: string;
     telegramUsername: string | null;
+    telegramLinked: boolean;
     nextOfKinPublicKey: string | null;
     agents: AgentSummary[];
   };
@@ -46,7 +48,18 @@ function ShellChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const disconnect = useDisconnectWallet();
+  const { agents, requestDashboardTour } = useAgentContext();
+  const hasAgents = agents.length > 0;
+
+  const handleTakeTour = () => {
+    if (!hasAgents) return;
+    requestDashboardTour();
+    if (pathname !== "/dashboard") {
+      router.push("/dashboard");
+    }
+  };
 
   return (
     <div className="flex min-h-screen bg-[#050505]">
@@ -55,7 +68,7 @@ function ShellChrome({
           <Logo href="/dashboard" size="md" className="max-w-[228px]" />
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="flex-1 space-y-1 p-3" data-tour="sidebar-nav">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -86,6 +99,15 @@ function ShellChrome({
           </div>
           <button
             type="button"
+            onClick={handleTakeTour}
+            disabled={!hasAgents}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-[#F6B317]/10 hover:text-[#FFD970] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Map className="size-4" />
+            Take tour
+          </button>
+          <button
+            type="button"
             onClick={disconnect}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-red-500/10 hover:text-red-300"
           >
@@ -107,7 +129,7 @@ function ShellChrome({
           </div>
         </header>
 
-        <nav className="flex gap-1 overflow-x-auto border-b border-white/[0.06] bg-[#080809] px-3 py-2 lg:hidden">
+        <nav className="flex gap-1 overflow-x-auto border-b border-white/[0.06] bg-[#080809] px-3 py-2 lg:hidden" data-tour="sidebar-nav">
           {navItems.map(({ href, label }) => {
             const active = pathname === href;
             return (

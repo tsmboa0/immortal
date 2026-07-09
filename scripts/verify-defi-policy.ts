@@ -11,7 +11,7 @@ async function main() {
     requestedCspr: 1000,
     nativeBalanceCspr: 94,
     spendCapPerActionMotes: 1000n * 1_000_000_000n,
-    operatingReserveMotes: 50n * 1_000_000_000n,
+    operatingReserveMotes: 500n * 1_000_000_000n,
     mode: "AGGRESSIVE",
   });
   console.log("clamp 1000 CSPR with 94 balance →", r);

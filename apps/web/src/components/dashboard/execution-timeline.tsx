@@ -14,7 +14,7 @@ export function ExecutionTimeline({ ops }: { ops: AgentOpsSnapshot }) {
   const isSleeping = ops.ops.state === "sleeping";
 
   return (
-    <OpsCard emphasis="primary" accent="gold">
+    <OpsCard emphasis="primary" accent="gold" data-tour="execution-timeline">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-heading text-base font-semibold text-white">
@@ -82,7 +82,7 @@ export function AgentReasoningPanel({ ops }: { ops: AgentOpsSnapshot }) {
   const { reasoning } = ops;
 
   return (
-    <OpsCard emphasis="primary" className="flex h-full flex-col" accent="cyan">
+    <OpsCard emphasis="primary" className="flex h-full flex-col" accent="cyan" data-tour="reasoning">
       <h3 className="font-heading text-base font-semibold text-white">
         Reasoning
       </h3>

@@ -101,7 +101,7 @@ export function TreasuryCard({
   ];
 
   return (
-    <OpsCard emphasis="primary" accent="gold">
+    <OpsCard emphasis="primary" accent="gold" data-tour="treasury">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-heading text-base font-semibold text-white">
@@ -202,6 +202,7 @@ export function TreasuryCard({
         open={withdrawOpen}
         onClose={() => setWithdrawOpen(false)}
         availableCspr={treasury.currentAmount}
+        operatingReserveCspr={treasury.operatingReserveCspr}
         assets={withdrawAssets}
         onSuccess={(result) => {
           setSuccess(result);
@@ -217,7 +218,7 @@ export function AiFuelCard({ ops }: { ops: AgentOpsSnapshot }) {
   const { fuel } = ops;
 
   return (
-    <OpsCard emphasis="primary" accent="cyan">
+    <OpsCard emphasis="primary" accent="cyan" data-tour="ai-fuel">
       <h3 className="font-heading text-base font-semibold text-white">
         AI Fuel
       </h3>

@@ -21,6 +21,7 @@ interface WithdrawModalProps {
   open: boolean;
   onClose: () => void;
   availableCspr: number;
+  operatingReserveCspr?: number;
   assets?: WithdrawableAsset[];
   onSuccess?: (result: { message: string; txHash?: string }) => void;
 }
@@ -29,9 +30,13 @@ function parseDisplayAmount(value: string): number {
   return Number(value.replace(/,/g, "")) || 0;
 }
 
-function formatMaxAmount(asset: WithdrawableAsset, availableCspr: number): string {
+function formatMaxAmount(
+  asset: WithdrawableAsset,
+  availableCspr: number,
+  operatingReserveCspr: number,
+): string {
   if (asset.kind === "native") {
-    return Math.max(0, availableCspr - 50).toFixed(2);
+    return Math.max(0, availableCspr - operatingReserveCspr).toFixed(2);
   }
   return asset.balanceHuman.replace(/,/g, "");
 }
@@ -41,6 +46,7 @@ export function WithdrawModal({
   open,
   onClose,
   availableCspr,
+  operatingReserveCspr = 500,
   assets = [],
   onSuccess,
 }: WithdrawModalProps) {
@@ -87,7 +93,7 @@ export function WithdrawModal({
   }, [open, selectableAssets]);
 
   const maxWithdraw = selectedAsset
-    ? formatMaxAmount(selectedAsset, availableCspr)
+    ? formatMaxAmount(selectedAsset, availableCspr, operatingReserveCspr)
     : "0";
 
   const submit = async () => {
@@ -298,7 +304,7 @@ export function WithdrawModal({
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-zinc-600">
                 {isNative
-                  ? "Max leaves ~50 CSPR in the operating wallet for gas and trading."
+                  ? `Max leaves ~${operatingReserveCspr.toLocaleString()} CSPR in the operating wallet for gas and trading.`
                   : "Token transfers execute on Casper testnet. Gas is paid in CSPR from the operating wallet."}
               </p>
             </div>

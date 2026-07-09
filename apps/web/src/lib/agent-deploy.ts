@@ -11,6 +11,7 @@ import {
 import {
   prisma,
   AgentStatus,
+  DEFAULT_OPERATING_RESERVE_MOTES,
   DEFAULT_SPEND_CAP_PER_ACTION_MOTES,
   type AgentDomain,
   type AgentMode,
@@ -107,6 +108,7 @@ export async function prepareAgentDeploy(params: {
             ? BigInt(20_000_000_000)
             : BigInt(5_000_000_000),
       spendCapPerAction: DEFAULT_SPEND_CAP_PER_ACTION_MOTES,
+      operatingReserveMotes: DEFAULT_OPERATING_RESERVE_MOTES,
     },
   });
 

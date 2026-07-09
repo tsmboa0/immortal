@@ -10,6 +10,7 @@ import {
   type Context,
 } from "react";
 import { DeployWizard } from "@/components/deploy/deploy-wizard";
+import type { DashboardTourPayload } from "@/components/tour/dashboard-tour";
 
 const STORAGE_KEY = "immortal:selectedAgentId";
 
@@ -24,22 +25,31 @@ export interface AgentSummary {
   operatingPublicKey: string;
   cyclesPerDay: number;
   profileImageUrl?: string | null;
+  registryTxHash?: string | null;
 }
 
 interface CreatorBootstrap {
   id: string;
   telegramUsername: string | null;
+  telegramLinked: boolean;
   nextOfKinPublicKey: string | null;
   agents: AgentSummary[];
 }
 
 interface AgentContextValue {
+  creatorId: string;
+  telegramLinked: boolean;
   agents: AgentSummary[];
   selectedAgentId: string | null;
   selectedAgent: AgentSummary | null;
   setSelectedAgentId: (id: string) => void;
   refreshAgents: () => Promise<void>;
   openDeployWizard: () => void;
+  pendingTour: DashboardTourPayload | null;
+  clearPendingTour: () => void;
+  manualTourRequested: boolean;
+  requestDashboardTour: () => void;
+  clearManualTourRequest: () => void;
 }
 
 const AGENT_CONTEXT_KEY = Symbol.for("immortal.agentContext");
@@ -70,13 +80,20 @@ export function AgentProvider({
   const [telegramUsername, setTelegramUsername] = useState(
     creator.telegramUsername,
   );
+  const [telegramLinked, setTelegramLinked] = useState(creator.telegramLinked);
   const [nextOfKinPublicKey, setNextOfKinPublicKey] = useState(
     creator.nextOfKinPublicKey,
   );
   const [selectedAgentId, setSelectedAgentIdState] = useState<string | null>(
     creator.agents[0]?.id ?? null,
   );
-  const [deployOpen, setDeployOpen] = useState(false);
+  const [deployOpen, setDeployOpen] = useState(
+    () => creator.agents.length === 0,
+  );
+  const [pendingTour, setPendingTour] = useState<DashboardTourPayload | null>(
+    null,
+  );
+  const [manualTourRequested, setManualTourRequested] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -99,6 +116,9 @@ export function AgentProvider({
     const nextAgents = (data.creator.agents ?? []) as AgentSummary[];
     setAgents(nextAgents);
     setTelegramUsername(data.creator.telegramUsername ?? null);
+    setTelegramLinked(
+      Boolean(data.creator.telegramLinked ?? data.creator.telegramChatId),
+    );
     setNextOfKinPublicKey(data.creator.nextOfKinPublicKey ?? null);
 
     setSelectedAgentIdState((current) => {
@@ -116,16 +136,43 @@ export function AgentProvider({
     [agents, selectedAgentId],
   );
 
+  const requestDashboardTour = useCallback(() => {
+    setManualTourRequested(true);
+  }, []);
+
+  const clearManualTourRequest = useCallback(() => {
+    setManualTourRequested(false);
+  }, []);
+
   const value = useMemo<AgentContextValue>(
     () => ({
+      creatorId: creator.id,
+      telegramLinked,
       agents,
       selectedAgentId,
       selectedAgent,
       setSelectedAgentId,
       refreshAgents,
       openDeployWizard: () => setDeployOpen(true),
+      pendingTour,
+      clearPendingTour: () => setPendingTour(null),
+      manualTourRequested,
+      requestDashboardTour,
+      clearManualTourRequest,
     }),
-    [agents, selectedAgentId, selectedAgent, setSelectedAgentId, refreshAgents],
+    [
+      creator.id,
+      telegramLinked,
+      agents,
+      selectedAgentId,
+      selectedAgent,
+      setSelectedAgentId,
+      refreshAgents,
+      pendingTour,
+      manualTourRequested,
+      requestDashboardTour,
+      clearManualTourRequest,
+    ],
   );
 
   return (
@@ -137,7 +184,8 @@ export function AgentProvider({
           initialTelegramUsername={telegramUsername}
           initialNextOfKin={nextOfKinPublicKey}
           onClose={() => setDeployOpen(false)}
-          onDeployed={async () => {
+          onDeployed={async (result) => {
+            const wasFirstAgent = agents.length === 0;
             setDeployOpen(false);
             const res = await fetch("/api/auth/session");
             if (res.ok) {
@@ -146,14 +194,25 @@ export function AgentProvider({
                 const nextAgents = (data.creator.agents ?? []) as AgentSummary[];
                 setAgents(nextAgents);
                 setTelegramUsername(data.creator.telegramUsername ?? null);
+                setTelegramLinked(
+                  Boolean(
+                    data.creator.telegramLinked ?? data.creator.telegramChatId,
+                  ),
+                );
                 setNextOfKinPublicKey(data.creator.nextOfKinPublicKey ?? null);
                 if (nextAgents[0]) {
                   setSelectedAgentId(nextAgents[0].id);
+                }
+                if (wasFirstAgent) {
+                  setPendingTour(result);
                 }
                 return;
               }
             }
             await refreshAgents();
+            if (wasFirstAgent) {
+              setPendingTour(result);
+            }
           }}
         />
       )}

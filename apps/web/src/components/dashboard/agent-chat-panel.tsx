@@ -205,6 +205,7 @@ export function AgentChatPanel({
       {!open && (
         <button
           type="button"
+          data-tour="chat-fab"
           onClick={onToggle}
           className="fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full bg-gradient-to-r from-[#FFD970] to-[#F6B317] text-[#050505] shadow-[0_0_32px_rgba(246,179,23,0.35)] transition-transform hover:scale-105 lg:bottom-8 lg:right-8"
           aria-label="Open agent chat"

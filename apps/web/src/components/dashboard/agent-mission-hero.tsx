@@ -71,7 +71,10 @@ export function AgentMissionHero({
       <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#F6B317]/5 blur-3xl" />
 
       <div className="relative flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex min-w-0 flex-1 gap-3">
+        <div
+          className="flex min-w-0 flex-1 gap-3"
+          data-tour="agent-overview-hero"
+        >
           <div className="relative shrink-0">
             <AgentAvatar
               name={agent.name}
@@ -164,7 +167,10 @@ export function AgentMissionHero({
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5 lg:flex-none">
+          <div
+            className="flex min-w-0 flex-1 flex-col gap-0.5 lg:flex-none"
+            data-tour="agent-wallet"
+          >
             <p className="text-[10px] font-medium text-zinc-500 uppercase">
               Agent operating wallet
             </p>
@@ -200,6 +206,7 @@ export function AgentMissionHero({
           ) : (
             <Button
               variant="outline"
+              data-tour="awaken-btn"
               onClick={togglePause}
               disabled={pauseLoading}
               className="h-8 gap-1.5 px-3 text-xs border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"

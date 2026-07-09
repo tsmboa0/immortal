@@ -6,6 +6,7 @@ function creatorBootstrap(creator: NonNullable<Awaited<ReturnType<typeof getCrea
   return {
     id: creator.id,
     telegramUsername: creator.telegramUsername,
+    telegramLinked: Boolean(creator.telegramChatId),
     nextOfKinPublicKey: creator.nextOfKinPublicKey,
     agents: creator.agents.map((agent) => ({
       id: agent.id,
@@ -18,6 +19,7 @@ function creatorBootstrap(creator: NonNullable<Awaited<ReturnType<typeof getCrea
       operatingPublicKey: agent.operatingPublicKey,
       cyclesPerDay: agent.cyclesPerDay,
       profileImageUrl: agent.profileImageUrl,
+      registryTxHash: agent.registryTxHash,
     })),
   };
 }

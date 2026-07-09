@@ -20,6 +20,8 @@ export interface AgentOpsSnapshot {
   treasury: {
     current: string;
     currentAmount: number;
+    operatingReserveCspr: number;
+    spendCapPerActionCspr: number;
     todayPnl: number;
     todayIncome: number;
     marketplace: number;

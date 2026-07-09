@@ -139,7 +139,10 @@ interface DeployWizardProps {
   initialTelegramUsername?: string | null;
   initialNextOfKin?: string | null;
   onClose: () => void;
-  onDeployed: () => void;
+  onDeployed: (result: {
+    registryTxHash: string;
+    agentName: string;
+  }) => void | Promise<void>;
 }
 
 const inputClass =
@@ -345,7 +348,10 @@ export function DeployWizard({
         throw new Error(completed.error ?? "Failed to finalize deploy");
       }
 
-      onDeployed();
+      onDeployed({
+        registryTxHash,
+        agentName: form.name.trim(),
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Deploy failed");
     } finally {

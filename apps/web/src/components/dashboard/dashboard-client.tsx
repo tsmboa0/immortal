@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Zap } from "lucide-react";
 import { useAgentContext, useOptionalAgentContext } from "@/components/agents/agent-context";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,8 @@ import { OpsCard, SectionDivider } from "@/components/dashboard/ops-ui";
 import { AiFuelCard, TreasuryCard } from "@/components/dashboard/treasury-fuel";
 import { useAgentOps } from "@/components/dashboard/use-agent-ops";
 import { MarketplaceWidget, WorkforceWidget } from "@/components/dashboard/widgets";
+import { DashboardTour } from "@/components/tour/dashboard-tour";
+import { TelegramLinkBanner } from "@/components/telegram/telegram-link-banner";
 import { cn } from "@/lib/utils";
 
 export function DashboardClient() {
@@ -39,11 +41,17 @@ export function DashboardClient() {
 }
 
 function DashboardClientInner({
+  creatorId,
+  telegramLinked,
   agents,
   selectedAgent,
   selectedAgentId,
   refreshAgents,
   openDeployWizard,
+  pendingTour,
+  clearPendingTour,
+  manualTourRequested,
+  clearManualTourRequest,
 }: ReturnType<typeof useAgentContext>) {
   const [chatOpen, setChatOpen] = useState(false);
 
@@ -62,6 +70,32 @@ function DashboardClientInner({
     await refreshOps();
   };
 
+  const tourPayload = useMemo(() => {
+    if (pendingTour) return pendingTour;
+    if (manualTourRequested && selectedAgent) {
+      return {
+        agentName: selectedAgent.name,
+        registryTxHash: selectedAgent.registryTxHash,
+      };
+    }
+    return null;
+  }, [
+    pendingTour,
+    manualTourRequested,
+    selectedAgent?.id,
+    selectedAgent?.name,
+    selectedAgent?.registryTxHash,
+  ]);
+
+  const showTelegramBanner = agents.length > 0 && !telegramLinked;
+
+  const tourTrigger = pendingTour ? "auto" : manualTourRequested ? "manual" : null;
+
+  const dismissTour = useCallback(() => {
+    clearPendingTour();
+    clearManualTourRequest();
+  }, [clearPendingTour, clearManualTourRequest]);
+
   return (
     <div
       className={cn(
@@ -69,6 +103,14 @@ function DashboardClientInner({
         chatOpen && "lg:mr-[400px]",
       )}
     >
+      {showTelegramBanner && (
+        <TelegramLinkBanner
+          onLinked={() => {
+            void refreshAgents();
+          }}
+        />
+      )}
+
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.22em] text-[#F6B317]/70 uppercase">
@@ -91,6 +133,15 @@ function DashboardClientInner({
           onCycleQueued={() => refreshOps()}
         />
       </div>
+
+      <DashboardTour
+        creatorId={creatorId}
+        payload={tourPayload}
+        trigger={tourTrigger}
+        ready={Boolean(selectedAgent && ops)}
+        showTelegramStep={showTelegramBanner}
+        onDismiss={dismissTour}
+      />
 
       {agents.length === 0 ? (
         <OpsCard emphasis="hero">

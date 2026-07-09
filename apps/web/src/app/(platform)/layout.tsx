@@ -16,6 +16,7 @@ export default async function PlatformLayout({
       creator={{
         id: creator.id,
         telegramUsername: creator.telegramUsername,
+        telegramLinked: Boolean(creator.telegramChatId),
         nextOfKinPublicKey: creator.nextOfKinPublicKey,
         agents: creator.agents.map((agent) => ({
           id: agent.id,
@@ -28,6 +29,7 @@ export default async function PlatformLayout({
           operatingPublicKey: agent.operatingPublicKey,
           cyclesPerDay: agent.cyclesPerDay,
           profileImageUrl: agent.profileImageUrl,
+          registryTxHash: agent.registryTxHash,
         })),
       }}
     >

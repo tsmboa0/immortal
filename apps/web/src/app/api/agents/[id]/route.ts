@@ -45,6 +45,8 @@ export async function PATCH(
     sweepFrequencyDays,
     creditTopUpPercent,
     creditAutoTopUpEnabled,
+    operatingReserveCspr,
+    spendCapPerActionCspr,
   } = body;
 
   const data: Record<string, unknown> = {};
@@ -92,6 +94,28 @@ export async function PATCH(
 
   if (typeof creditAutoTopUpEnabled === "boolean") {
     data.creditAutoTopUpEnabled = creditAutoTopUpEnabled;
+  }
+
+  if ("operatingReserveCspr" in body) {
+    const cspr = Number(body.operatingReserveCspr);
+    if (!Number.isFinite(cspr) || cspr < 1 || cspr > 10_000) {
+      return NextResponse.json(
+        { error: "Operating reserve must be between 1 and 10,000 CSPR" },
+        { status: 400 },
+      );
+    }
+    data.operatingReserveMotes = BigInt(Math.round(cspr * 1_000_000_000));
+  }
+
+  if ("spendCapPerActionCspr" in body) {
+    const cspr = Number(body.spendCapPerActionCspr);
+    if (!Number.isFinite(cspr) || cspr < 1 || cspr > 10_000) {
+      return NextResponse.json(
+        { error: "Spend cap per action must be between 1 and 10,000 CSPR" },
+        { status: 400 },
+      );
+    }
+    data.spendCapPerAction = BigInt(Math.round(cspr * 1_000_000_000));
   }
 
   const updated = await prisma.agent.update({

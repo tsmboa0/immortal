@@ -143,7 +143,7 @@ export function ModelSelectorPill() {
   }, {});
 
   return (
-    <div ref={rootRef} className="relative mt-auto pt-5">
+    <div ref={rootRef} className="relative mt-auto pt-5" data-tour="operator-model">
       <p className="mb-2 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase">
         Operator model
       </p>

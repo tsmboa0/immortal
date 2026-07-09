@@ -29,6 +29,16 @@ const MODES = [
   { value: "AGGRESSIVE", label: "Aggressive", cycles: 24 },
 ];
 
+const CSPR_MOTES_PER_CSPR = 1_000_000_000;
+const DEFAULT_OPERATING_RESERVE_CSPR = 500;
+const DEFAULT_SPEND_CAP_PER_ACTION_CSPR = 1000;
+
+function motesStringToCspr(motes: string | undefined, fallback: number): number {
+  if (!motes) return fallback;
+  const n = Number(motes);
+  return Number.isFinite(n) ? n / CSPR_MOTES_PER_CSPR : fallback;
+}
+
 import {
   MODULE_CAPABILITIES,
   SKILL_CAPABILITIES,
@@ -49,7 +59,14 @@ interface Agent {
   sweepFrequencyDays: number | null;
   creditTopUpPercent: number;
   creditAutoTopUpEnabled: boolean;
+  operatingReserveMotes: string;
+  spendCapPerAction: string;
 }
+
+type AgentDraft = Partial<Agent> & {
+  operatingReserveCspr?: number;
+  spendCapPerActionCspr?: number;
+};
 
 interface Creator {
   id: string;
@@ -120,11 +137,22 @@ export function SettingsClient({ creator: initial }: { creator: Creator }) {
 
   // Agent draft
   const agent = creator.agents.find((a) => a.id === selectedId);
-  const [agentDraft, setAgentDraft] = useState<Partial<Agent>>({});
+  const [agentDraft, setAgentDraft] = useState<AgentDraft>({});
 
   const draft = { ...agent, ...agentDraft } as Agent | undefined;
 
-  const patchAgent = (patch: Partial<Agent>) =>
+  const operatingReserveCspr =
+    agentDraft.operatingReserveCspr ??
+    motesStringToCspr(agent?.operatingReserveMotes, DEFAULT_OPERATING_RESERVE_CSPR);
+
+  const spendCapPerActionCspr =
+    agentDraft.spendCapPerActionCspr ??
+    motesStringToCspr(
+      agent?.spendCapPerAction,
+      DEFAULT_SPEND_CAP_PER_ACTION_CSPR,
+    );
+
+  const patchAgent = (patch: AgentDraft) =>
     setAgentDraft((d) => ({ ...d, ...patch }));
 
   const flashSaved = () => {
@@ -163,6 +191,8 @@ export function SettingsClient({ creator: initial }: { creator: Creator }) {
         sweepFrequencyDays: draft.sweepFrequencyDays,
         creditTopUpPercent: draft.creditTopUpPercent,
         creditAutoTopUpEnabled: draft.creditAutoTopUpEnabled,
+        operatingReserveCspr,
+        spendCapPerActionCspr,
       }),
     });
     setSaving(false);
@@ -527,6 +557,60 @@ export function SettingsClient({ creator: initial }: { creator: Creator }) {
                       </div>
                     </SectionCard>
                   </div>
+
+                  <SectionCard
+                    accent="gold"
+                    title="Wallet limits"
+                    description="Minimum balance kept on-chain and max spend per action."
+                    className="max-w-lg"
+                  >
+                    <div className="space-y-4">
+                      <Field
+                        label="Operating reserve (CSPR)"
+                        description="Minimum balance kept for gas and trading. Withdraw Max leaves this amount."
+                        layout="inline"
+                        controlClassName="sm:max-w-[7rem]"
+                      >
+                        <input
+                          type="number"
+                          min={1}
+                          max={10000}
+                          step={1}
+                          value={operatingReserveCspr}
+                          onChange={(e) => {
+                            const n = Number.parseFloat(e.target.value);
+                            patchAgent({
+                              operatingReserveCspr:
+                                Number.isFinite(n) && n >= 1 ? n : 1,
+                            });
+                          }}
+                          className={cn(inputClass, compactControlClass, "font-mono")}
+                        />
+                      </Field>
+                      <Field
+                        label="Spend cap per action (CSPR)"
+                        description="Maximum CSPR for a single swap, purchase, or on-chain action."
+                        layout="inline"
+                        controlClassName="sm:max-w-[7rem]"
+                      >
+                        <input
+                          type="number"
+                          min={1}
+                          max={10000}
+                          step={1}
+                          value={spendCapPerActionCspr}
+                          onChange={(e) => {
+                            const n = Number.parseFloat(e.target.value);
+                            patchAgent({
+                              spendCapPerActionCspr:
+                                Number.isFinite(n) && n >= 1 ? n : 1,
+                            });
+                          }}
+                          className={cn(inputClass, compactControlClass, "font-mono")}
+                        />
+                      </Field>
+                    </div>
+                  </SectionCard>
 
                   <SectionCard
                     accent="cyan"

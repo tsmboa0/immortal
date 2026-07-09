@@ -12,7 +12,7 @@ export function OutcomeMetricsGrid({ ops }: { ops: AgentOpsSnapshot }) {
   const profitPositive = live.todayProfit >= 0;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-tour="metrics-grid">
       <Metric
         icon={TrendingUp}
         label="Today's PnL"

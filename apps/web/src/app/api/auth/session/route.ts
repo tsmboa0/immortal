@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@immortal/db";
 import { cookies } from "next/headers";
+import { extractRequestMeta } from "@/lib/request-meta";
 import { toJsonSafe } from "@/lib/serialize-json";
 
 export async function POST(request: Request) {
@@ -10,11 +11,38 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "publicKey required" }, { status: 400 });
   }
 
-  const creator = await prisma.creator.upsert({
-    where: { publicKey },
-    create: { publicKey, accountHash: accountHash ?? null },
-    update: { accountHash: accountHash ?? undefined },
+  const normalizedKey = publicKey.trim().toLowerCase();
+  const meta = extractRequestMeta(request);
+  const now = new Date();
+
+  const existing = await prisma.creator.findFirst({
+    where: {
+      publicKey: { equals: normalizedKey, mode: "insensitive" },
+    },
   });
+
+  const creator = existing
+    ? await prisma.creator.update({
+        where: { id: existing.id },
+        data: {
+          publicKey: normalizedKey,
+          accountHash: accountHash ?? undefined,
+          lastLoginIp: meta.ip,
+          lastLoginLocation: meta.location,
+          lastLoginAt: now,
+        },
+      })
+    : await prisma.creator.create({
+        data: {
+          publicKey: normalizedKey,
+          accountHash: accountHash ?? null,
+          signupIp: meta.ip,
+          signupLocation: meta.location,
+          lastLoginIp: meta.ip,
+          lastLoginLocation: meta.location,
+          lastLoginAt: now,
+        },
+      });
 
   const cookieStore = await cookies();
   cookieStore.set("creatorId", creator.id, {
@@ -24,7 +52,7 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });
-  cookieStore.set("publicKey", publicKey, {
+  cookieStore.set("publicKey", normalizedKey, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -64,6 +92,7 @@ export async function GET() {
         telegramLinked: Boolean(
           creator.telegramChatId || creator.telegramUsername,
         ),
+        telegramChatId: creator.telegramChatId,
         agents: creator.agents,
       },
     }),

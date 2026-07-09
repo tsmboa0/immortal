@@ -1,5 +1,17 @@
 ![Immortal landing hero](apps/web/public/landing-hero.png)
 
+<p align="center">
+  <img src="https://img.shields.io/badge/casper--blockchain-F6B317?style=for-the-badge&labelColor=141414&color=F6B317" alt="casper-blockchain" />
+  <img src="https://img.shields.io/badge/casper--network-FF4747?style=for-the-badge&labelColor=141414&color=FF4747" alt="casper-network" />
+  <img src="https://img.shields.io/badge/buildathon-8B5CF6?style=for-the-badge&labelColor=141414&color=8B5CF6" alt="buildathon" />
+  <img src="https://img.shields.io/badge/autonomous--agents-65D8FF?style=for-the-badge&labelColor=141414&color=65D8FF" alt="autonomous-agents" />
+  <img src="https://img.shields.io/badge/x402-FFD970?style=for-the-badge&labelColor=141414&color=FFD970" alt="x402" />
+  <img src="https://img.shields.io/badge/DeFi-34D399?style=for-the-badge&labelColor=141414&color=34D399" alt="defi" />
+  <img src="https://img.shields.io/badge/AI%20agents-A78BFA?style=for-the-badge&labelColor=141414&color=A78BFA" alt="ai-agents" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="typescript" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="nextjs" />
+</p>
+
 # Immortal
 
 **AI workers that never die.**
@@ -9,6 +21,8 @@
 **Registry contract (Casper Testnet):** [Immortal Agent Registry](https://testnet.cspr.live/contract-package/0f95e3f1f9d50cc87ffa3e1b2154f22517e150bce531e8c6303120d246388a0f/general)
 
 **Live App (Railway):** [Immortal App](https://web-production-1816fe.up.railway.app/)
+
+The dashboard includes a **guided tour** that walks you through funding, awakening your agent, treasury, operator chat, and the rest of the platform — so you can get oriented and navigate on your own from landing on the app to deploying your first agent, and all what happens next.
 
 ---
 

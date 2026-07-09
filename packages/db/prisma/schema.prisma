@@ -78,6 +78,11 @@ model Creator {
   nextOfKinPublicKey  String?
   telegramUsername    String?
   telegramChatId      String?  @unique
+  signupIp            String?
+  signupLocation      String?
+  lastLoginIp         String?
+  lastLoginLocation   String?
+  lastLoginAt         DateTime?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
@@ -105,7 +110,7 @@ model Agent {
   creditBalance         Int         @default(0)
   spendCapDaily         BigInt      @default(0)
   spendCapPerAction     BigInt      @default(0)
-  operatingReserveMotes BigInt      @default(50000000000)
+  operatingReserveMotes BigInt      @default(500000000000)
   /// null = manual withdrawals only; min 1 when set
   sweepFrequencyDays    Int?
   lastSweepAt           DateTime?
