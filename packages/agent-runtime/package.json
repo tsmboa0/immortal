@@ -17,15 +17,15 @@
     "@immortal/shared": "*",
     "@immortal/workforce": "*",
     "@immortal/x402-client": "*",
-    "@langchain/core": "^1.2.1",
+    "@langchain/core": "^1.2.3",
     "@langchain/groq": "^1.3.1",
-    "@langchain/langgraph": "^1.0.7",
-    "@langchain/openai": "^1.2.0",
+    "@langchain/langgraph": "^1.4.8",
+    "@langchain/openai": "^1.5.5",
     "casper-js-sdk": "^5.0.12",
-    "openai": "^4.77.0",
-    "zod": "^3.24.0"
+    "openai": "^6.48.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }

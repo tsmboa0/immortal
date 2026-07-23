@@ -11,15 +11,15 @@
     "studio": "prisma studio"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.0.0",
-    "@prisma/client": "^7.0.0",
-    "dotenv": "^16.4.7",
+    "@prisma/adapter-pg": "^7.9.0",
+    "@prisma/client": "^7.9.0",
+    "dotenv": "^17.4.2",
     "pg": "^8.13.1"
   },
   "devDependencies": {
     "@types/pg": "^8.11.10",
-    "prisma": "^7.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5"
+    "prisma": "^7.9.0",
+    "tsx": "^4.23.1",
+    "typescript": "^7"
   }
 }
