@@ -9,10 +9,10 @@
   "dependencies": {
     "@immortal/agent-runtime": "*",
     "@immortal/db": "*",
-    "node-cron": "^3.0.3"
+    "node-cron": "^4.6.0"
   },
   "devDependencies": {
-    "tsx": "^4.19.0",
-    "typescript": "^5"
+    "tsx": "^4.23.13",
+    "typescript": "^7"
   }
 }

@@ -9,6 +9,6 @@
     "@make-software/cspr-trade-mcp-sdk": "^0.6.0"
   },
   "devDependencies": {
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }

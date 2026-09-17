@@ -10,10 +10,10 @@
     "@immortal/agent-runtime": "*",
     "@immortal/agent-tools": "*",
     "@immortal/db": "*",
-    "grammy": "^1.35.0"
+    "grammy": "^1.46.0"
   },
   "devDependencies": {
-    "tsx": "^4.19.0",
-    "typescript": "^5"
+    "tsx": "^4.23.13",
+    "typescript": "^7"
   }
 }
